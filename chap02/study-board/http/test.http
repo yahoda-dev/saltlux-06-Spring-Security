@@ -1,0 +1,28 @@
+### 1. 회원가입 (이미 있으면 409, 그대로 2번으로)
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "nickname": "jwt학생",
+  "password": "user1234"
+}
+
+### 2. 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt01@test.com",
+  "password": "user1234"
+}
+
+> {% client.global.set("accessToken", response.body.data.accessToken); %}
+
+### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYxOTM4MjcsImV4cCI6MTc5NjE5NzQyN30.nZbusATnIg-qrAR5mRFeM549goDAwMKDoLAIq0GR2t7zXQcnp_5OC7UoMft1-Yxk5kUQezyVVAXjtgYL25fhLg
+#Authorization: Bearer {{accessToken}}
+
+### 4. 헤더 없이 → 401 INVALID_TOKEN
+GET http://localhost:8080/api/auth/me
