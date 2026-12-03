@@ -1,5 +1,6 @@
 package com.bear.studyboard.common.security.jwt;
 
+import com.bear.studyboard.common.security.userdetails.CustomUserDetails;
 import com.bear.studyboard.member.entity.MemberRole;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -85,5 +86,15 @@ public class JwtTokenProvider {
 
     public long getAccessTokenExpiration() {
         return accessTokenExpiration;
+    }
+
+    // 토큰을 검증하고, Claims로 CustomUserDetails를 만들어 반환하는 메서드
+    public CustomUserDetails parseAccessToken(String accessToken) throws JwtException {
+        Claims claims = parseClaims(accessToken);
+
+        return new CustomUserDetails(
+                Long.valueOf(claims.getSubject()),
+                claims.get("email", String.class),
+                claims.get("role", String.class));
     }
 }

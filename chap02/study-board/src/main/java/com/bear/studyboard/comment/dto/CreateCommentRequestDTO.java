@@ -9,7 +9,7 @@ import lombok.*;
 @ToString
 public class CreateCommentRequestDTO {
 
-    private Long authorId;
+    //private Long authorId;
 
     private String body;
 }

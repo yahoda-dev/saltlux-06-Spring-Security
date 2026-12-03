@@ -18,6 +18,6 @@ public class CreatePostRequestDTO {
     @JsonAlias("body")
     private String content;
     private Long categoryId;
-    private Long authorId;
+    // private Long authorId;
     private String referenceUrl;
 }

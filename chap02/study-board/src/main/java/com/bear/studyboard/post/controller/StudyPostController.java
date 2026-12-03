@@ -2,16 +2,19 @@ package com.bear.studyboard.post.controller;
 
 import com.bear.studyboard.common.dto.ApiResponse;
 import com.bear.studyboard.common.dto.PageResponseDTO;
+import com.bear.studyboard.common.security.userdetails.CustomUserDetails;
 import com.bear.studyboard.post.dto.CreatePostRequestDTO;
 import com.bear.studyboard.post.dto.PostDetailResponseDTO;
 import com.bear.studyboard.post.dto.PostListItemResponseDTO;
 import com.bear.studyboard.post.dto.UpdatePostRequestDTO;
 import com.bear.studyboard.post.service.StudyPostService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -25,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/posts")
 @RequiredArgsConstructor
+@Slf4j
 public class StudyPostController {
 
     private final StudyPostService studyPostService;
@@ -46,9 +50,12 @@ public class StudyPostController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<PostDetailResponseDTO>> createPost(
-            @RequestBody CreatePostRequestDTO request
+            @RequestBody CreatePostRequestDTO request,
+            // JWT 필터가 생성해둔 UserDetails 정보
+            @AuthenticationPrincipal CustomUserDetails user
     ) {
-        PostDetailResponseDTO post = studyPostService.createPost(request);
+        log.info("요청을 보낸 사람 : {}", user.getEmail());
+        PostDetailResponseDTO post = studyPostService.createPost(request, user.getMemberId());
         HttpStatus status = HttpStatus.CREATED;
         return ResponseEntity.status(status)
                 .body(ApiResponse.of(status, "게시글 등록 완료", post));

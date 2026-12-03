@@ -21,7 +21,10 @@ public enum ErrorCode {
     QUIZ_NOT_FOUND(HttpStatus.NOT_FOUND, "문제를 찾을 수 없습니다."),
     AI_REQUEST_FAILED(HttpStatus.BAD_GATEWAY, "AI 요청 처리에 실패했습니다."),
     AI_RESPONSE_INVALID(HttpStatus.BAD_GATEWAY, "AI 응답이 올바르지 않습니다."),
-    INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않은 토큰입니다.");
+    INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "유효하지 않은 토큰입니다."),
+    EXPIRED_TOKEN(HttpStatus.UNAUTHORIZED, "만료된 토큰입니다."),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
+    FORBIDDEN(HttpStatus.FORBIDDEN, "권한이 부족합니다.");
 
     private final HttpStatus httpStatus;
     private final String message;

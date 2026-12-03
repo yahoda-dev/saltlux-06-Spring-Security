@@ -7,6 +7,15 @@ Content-Type: application/json
   "nickname": "jwt학생",
   "password": "user1234"
 }
+### 1-1. ADMIN 계정 가입
+POST http://localhost:8080/api/members
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "nickname": "jwt학생2",
+  "password": "user1234"
+}
 
 ### 2. 로그인 → accessToken 발급 (응답의 토큰을 아래 변수에 자동 저장)
 POST http://localhost:8080/api/auth/login
@@ -17,12 +26,46 @@ Content-Type: application/json
   "password": "user1234"
 }
 
+### 2-1. ADMIN 계정 로그인
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jwt02@test.com",
+  "password": "user1234"
+}
+
 > {% client.global.set("accessToken", response.body.data.accessToken); %}
 
 ### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
 GET http://localhost:8080/api/auth/me
-Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYxOTM4MjcsImV4cCI6MTc5NjE5NzQyN30.nZbusATnIg-qrAR5mRFeM549goDAwMKDoLAIq0GR2t7zXQcnp_5OC7UoMft1-Yxk5kUQezyVVAXjtgYL25fhLg
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2MjgxMTg3LCJleHAiOjE3OTYyODExOTF9.w9UzpLxBXk0g6oq3ONmvzFFgorIj2p4-3L5JccRnc1ZAySO07npHARhd9Yz3em4eq0a_COKGzhzSK2pqCEP3hA
 #Authorization: Bearer {{accessToken}}
 
 ### 4. 헤더 없이 → 401 INVALID_TOKEN
 GET http://localhost:8080/api/auth/me
+
+### 5. Quiz 생성 -> ROLE_USER로 요청 보낼 경우 403이 출력됨
+POST http://localhost:8080/api/posts/1/quizzes
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2Mjc2NTMyLCJleHAiOjE3OTYyODAxMzJ9.77I8F9fikYXLCqILdqod13aaNS648mPu1cewuBfrSFxLi0-PtrJqqjZEUAv6aK9V2DC5J5UGuU7eczmKEG5Wew
+
+### 6. 게시글 작성하기
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyODA2MzAsImV4cCI6MTc5NjI4NDIzMH0.Q4ClyZvOUAhcZ4hHotLaHriCTOf2bZAmG98sD_yiBLT-lStSd1TFFgIlQeGTDJU-xP9DJZ_sGp21ZhtU4Dyqvw
+
+{
+  "title": "테스트용 글",
+  "content" : "테스트 콘텐츠",
+  "categoryId": 1,
+  "authorId": 1
+}
+
+### 7. 댓글
+POST http://localhost:8080/api/posts/1/comments
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyODA2MzAsImV4cCI6MTc5NjI4NDIzMH0.Q4ClyZvOUAhcZ4hHotLaHriCTOf2bZAmG98sD_yiBLT-lStSd1TFFgIlQeGTDJU-xP9DJZ_sGp21ZhtU4Dyqvw
+
+{
+  "body" : "이것은 테스트 댓글입니다."
+}
