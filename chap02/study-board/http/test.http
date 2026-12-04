@@ -39,7 +39,7 @@ Content-Type: application/json
 
 ### 3. 토큰 검증 → 200 (DB 조회 없이 토큰에서 꺼낸 정보)
 GET http://localhost:8080/api/auth/me
-Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI3Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJlbWFpbCI6Imp3dDAyQHRlc3QuY29tIiwiaWF0IjoxNzk2MjgxMTg3LCJleHAiOjE3OTYyODExOTF9.w9UzpLxBXk0g6oq3ONmvzFFgorIj2p4-3L5JccRnc1ZAySO07npHARhd9Yz3em4eq0a_COKGzhzSK2pqCEP3hA
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2Iiwicm9sZSI6IlJPTEVfVVNFUiIsImVtYWlsIjoiand0MDFAdGVzdC5jb20iLCJpYXQiOjE3OTYyODcwODEsImV4cCI6MTc5NjI4NzI2MX0.lGxYk0CcMVGcnZuwFEd1UDxELEhcdRqu156WUDq-eWtkw7poKDYbKr7LGimIm5I2TzlFkqtKKAAkqr3uZyhUgQ
 #Authorization: Bearer {{accessToken}}
 
 ### 4. 헤더 없이 → 401 INVALID_TOKEN

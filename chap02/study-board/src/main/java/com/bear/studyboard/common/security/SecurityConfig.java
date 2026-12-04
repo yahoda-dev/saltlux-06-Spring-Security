@@ -6,6 +6,7 @@ import com.bear.studyboard.common.security.jwt.JwtAuthenticationFilter;
 import com.bear.studyboard.common.security.jwt.JwtTokenProvider;
 import com.bear.studyboard.member.entity.MemberRole;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -28,7 +29,10 @@ public class SecurityConfig {
     private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
 
     @Bean // 변환된 SecurityFilterChian 객체를 Spring Bean으로 등록(원래 동작하던 객체를 커스텀하여 갱신한 것)
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenProvider jwtTokenProvider) {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtTokenProvider jwtTokenProvider,
+            @Value("${jwt.renew-threshold}") long renewThreshold) {
         http.
                 csrf(AbstractHttpConfigurer::disable) // CSRF 끄기
                 // 브라우저 기본 로그인 화면을 사용한다는 메서드, Basic 인증 팝업을 사용하지 않음
@@ -63,7 +67,9 @@ public class SecurityConfig {
                 )
                 // JWT 필터 인증 처리
                 // 1번 인자로 추가할 필터 , 2번 인자로 1번 필터 바로 뒤에 와야 할 필터
-                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider), UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(
+                        new JwtAuthenticationFilter(jwtTokenProvider, renewThreshold),
+                        UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
